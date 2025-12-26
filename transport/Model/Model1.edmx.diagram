@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="0f30bb63884943148572c377560b6a7c" Name="Diagram1">
+        <EntityTypeShape EntityType="TransportCompanyDBModel.cargos" Width="1.5" PointX="5.25" PointY="13.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="TransportCompanyDBModel.invoices" Width="1.5" PointX="5.25" PointY="16.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="TransportCompanyDBModel.locations" Width="1.5" PointX="12.5" PointY="17.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="TransportCompanyDBModel.maintenance_schedule" Width="1.5" PointX="3" PointY="9.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="TransportCompanyDBModel.order_services" Width="1.5" PointX="8.25" PointY="13.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="TransportCompanyDBModel.orders" Width="1.5" PointX="3" PointY="14.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="TransportCompanyDBModel.payments" Width="1.5" PointX="7.5" PointY="17" IsExpanded="true" />
+        <EntityTypeShape EntityType="TransportCompanyDBModel.routes" Width="1.5" PointX="10.25" PointY="16.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="TransportCompanyDBModel.services" Width="1.5" PointX="6" PointY="6.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="TransportCompanyDBModel.status_history" Width="1.5" PointX="6" PointY="9.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="TransportCompanyDBModel.sysdiagrams" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="TransportCompanyDBModel.users" Width="1.5" PointX="0.75" PointY="9.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="TransportCompanyDBModel.vehicles" Width="1.5" PointX="0.75" PointY="5.5" IsExpanded="true" />
+        <AssociationConnector Association="TransportCompanyDBModel.FK_cargos_orders" ManuallyRouted="false" />
+        <AssociationConnector Association="TransportCompanyDBModel.FK_invoices_orders" ManuallyRouted="false" />
+        <AssociationConnector Association="TransportCompanyDBModel.FK_payments_invoices" ManuallyRouted="false" />
+        <AssociationConnector Association="TransportCompanyDBModel.FK_locations_routes" ManuallyRouted="false" />
+        <AssociationConnector Association="TransportCompanyDBModel.FK_maintenance_mechanics" ManuallyRouted="false" />
+        <AssociationConnector Association="TransportCompanyDBModel.FK_maintenance_vehicles" ManuallyRouted="false" />
+        <AssociationConnector Association="TransportCompanyDBModel.FK_order_services_orders" ManuallyRouted="false" />
+        <AssociationConnector Association="TransportCompanyDBModel.FK_order_services_services" ManuallyRouted="false" />
+        <AssociationConnector Association="TransportCompanyDBModel.FK_orders_client" ManuallyRouted="false" />
+        <AssociationConnector Association="TransportCompanyDBModel.FK_orders_logist" ManuallyRouted="false" />
+        <AssociationConnector Association="TransportCompanyDBModel.FK_routes_orders" ManuallyRouted="false" />
+        <AssociationConnector Association="TransportCompanyDBModel.FK_routes_vehicles" ManuallyRouted="false" />
+        <AssociationConnector Association="TransportCompanyDBModel.FK_status_history_users" ManuallyRouted="false" />
+        <AssociationConnector Association="TransportCompanyDBModel.FK_status_history_vehicles" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

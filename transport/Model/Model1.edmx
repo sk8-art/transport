@@ -1,0 +1,1046 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="Хранилище TransportCompanyDBModel" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="cargos">
+          <Key>
+            <PropertyRef Name="cargo_id" />
+          </Key>
+          <Property Name="cargo_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="order_id" Type="int" Nullable="false" />
+          <Property Name="description" Type="nvarchar" MaxLength="500" Nullable="false" />
+          <Property Name="weight_kg" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="volume_m3" Type="decimal" Precision="8" Scale="2" Nullable="false" />
+          <Property Name="cargo_type" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="insurance_required" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="invoices">
+          <Key>
+            <PropertyRef Name="invoice_id" />
+          </Key>
+          <Property Name="invoice_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="order_id" Type="int" Nullable="false" />
+          <Property Name="amount" Type="decimal" Precision="12" Scale="2" Nullable="false" />
+          <Property Name="status" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="issued_at" Type="datetime" Nullable="false" />
+          <Property Name="paid_at" Type="datetime" />
+          <Property Name="payment_method" Type="varchar" MaxLength="30" />
+        </EntityType>
+        <EntityType Name="locations">
+          <Key>
+            <PropertyRef Name="location_id" />
+          </Key>
+          <Property Name="location_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="route_id" Type="int" Nullable="false" />
+          <Property Name="type" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="address" Type="nvarchar" MaxLength="500" Nullable="false" />
+          <Property Name="coordinates" Type="geometry" />
+          <Property Name="planned_time" Type="datetime" />
+          <Property Name="sequence_number" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="maintenance_schedule">
+          <Key>
+            <PropertyRef Name="schedule_id" />
+          </Key>
+          <Property Name="schedule_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="vehicle_id" Type="int" Nullable="false" />
+          <Property Name="assigned_mechanic_id" Type="int" />
+          <Property Name="type" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="planned_start" Type="datetime" Nullable="false" />
+          <Property Name="planned_end" Type="datetime" Nullable="false" />
+          <Property Name="actual_start" Type="datetime" />
+          <Property Name="actual_end" Type="datetime" />
+          <Property Name="description" Type="nvarchar" MaxLength="1000" Nullable="false" />
+          <Property Name="status" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="result_report" Type="nvarchar(max)" />
+        </EntityType>
+        <EntityType Name="order_services">
+          <Key>
+            <PropertyRef Name="order_id" />
+            <PropertyRef Name="service_id" />
+          </Key>
+          <Property Name="order_id" Type="int" Nullable="false" />
+          <Property Name="service_id" Type="int" Nullable="false" />
+          <Property Name="quantity" Type="int" Nullable="false" />
+          <Property Name="actual_price" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+        </EntityType>
+        <EntityType Name="orders">
+          <Key>
+            <PropertyRef Name="order_id" />
+          </Key>
+          <Property Name="order_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="client_id" Type="int" Nullable="false" />
+          <Property Name="logist_id" Type="int" />
+          <Property Name="status" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="created_at" Type="datetime" Nullable="false" />
+          <Property Name="total_price" Type="decimal" Precision="12" Scale="2" Nullable="false" />
+          <Property Name="urgency_surcharge" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="distance_km" Type="decimal" Precision="7" Scale="2" />
+        </EntityType>
+        <EntityType Name="payments">
+          <Key>
+            <PropertyRef Name="payment_id" />
+          </Key>
+          <Property Name="payment_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="invoice_id" Type="int" Nullable="false" />
+          <Property Name="amount" Type="decimal" Precision="12" Scale="2" Nullable="false" />
+          <Property Name="payment_date" Type="datetime" Nullable="false" />
+          <Property Name="confirmation_doc" Type="varchar" MaxLength="500" />
+        </EntityType>
+        <EntityType Name="routes">
+          <Key>
+            <PropertyRef Name="route_id" />
+          </Key>
+          <Property Name="route_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="order_id" Type="int" Nullable="false" />
+          <Property Name="vehicle_id" Type="int" Nullable="false" />
+          <Property Name="driver_info" Type="nvarchar" MaxLength="200" />
+          <Property Name="planned_departure" Type="datetime" />
+          <Property Name="planned_arrival" Type="datetime" />
+          <Property Name="actual_departure" Type="datetime" />
+          <Property Name="actual_arrival" Type="datetime" />
+          <Property Name="route_polyline" Type="nvarchar(max)" />
+        </EntityType>
+        <EntityType Name="services">
+          <Key>
+            <PropertyRef Name="service_id" />
+          </Key>
+          <Property Name="service_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="name" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="description" Type="nvarchar" MaxLength="500" />
+          <Property Name="base_price" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+        </EntityType>
+        <EntityType Name="status_history">
+          <Key>
+            <PropertyRef Name="history_id" />
+          </Key>
+          <Property Name="history_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="vehicle_id" Type="int" Nullable="false" />
+          <Property Name="status" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="changed_by_user_id" Type="int" />
+          <Property Name="changed_at" Type="datetime" Nullable="false" />
+          <Property Name="reason" Type="nvarchar" MaxLength="500" />
+        </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="principal_id" Type="int" Nullable="false" />
+          <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="version" Type="int" />
+          <Property Name="definition" Type="varbinary(max)" />
+        </EntityType>
+        <EntityType Name="users">
+          <Key>
+            <PropertyRef Name="user_id" />
+          </Key>
+          <Property Name="user_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="role" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="email" Type="varchar" MaxLength="255" Nullable="false" />
+          <Property Name="password_hash" Type="varchar" MaxLength="64" Nullable="false" />
+          <Property Name="full_name" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="phone" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="created_at" Type="datetime" Nullable="false" />
+          <Property Name="company_name" Type="nvarchar" MaxLength="200" />
+          <Property Name="is_first_login" Type="bit" />
+          <Property Name="failed_attempts" Type="int" />
+          <Property Name="is_blocked" Type="bit" />
+          <Property Name="blocked_until" Type="datetime" />
+          <Property Name="last_password_change" Type="datetime" />
+          <Property Name="last_login_date" Type="datetime" />
+        </EntityType>
+        <EntityType Name="vehicles">
+          <Key>
+            <PropertyRef Name="vehicle_id" />
+          </Key>
+          <Property Name="vehicle_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="reg_number" Type="varchar" MaxLength="15" Nullable="false" />
+          <Property Name="model" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="type" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="capacity_kg" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="volume_m3" Type="decimal" Precision="8" Scale="2" Nullable="false" />
+          <Property Name="status" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="current_location" Type="geometry" />
+          <Property Name="manufacture_year" Type="int" />
+        </EntityType>
+        <Association Name="FK_cargos_orders">
+          <End Role="orders" Type="Self.orders" Multiplicity="1" />
+          <End Role="cargos" Type="Self.cargos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="orders">
+              <PropertyRef Name="order_id" />
+            </Principal>
+            <Dependent Role="cargos">
+              <PropertyRef Name="order_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_invoices_orders">
+          <End Role="orders" Type="Self.orders" Multiplicity="1" />
+          <End Role="invoices" Type="Self.invoices" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="orders">
+              <PropertyRef Name="order_id" />
+            </Principal>
+            <Dependent Role="invoices">
+              <PropertyRef Name="order_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_locations_routes">
+          <End Role="routes" Type="Self.routes" Multiplicity="1" />
+          <End Role="locations" Type="Self.locations" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="routes">
+              <PropertyRef Name="route_id" />
+            </Principal>
+            <Dependent Role="locations">
+              <PropertyRef Name="route_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_maintenance_mechanics">
+          <End Role="users" Type="Self.users" Multiplicity="0..1" />
+          <End Role="maintenance_schedule" Type="Self.maintenance_schedule" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="user_id" />
+            </Principal>
+            <Dependent Role="maintenance_schedule">
+              <PropertyRef Name="assigned_mechanic_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_maintenance_vehicles">
+          <End Role="vehicles" Type="Self.vehicles" Multiplicity="1" />
+          <End Role="maintenance_schedule" Type="Self.maintenance_schedule" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="vehicles">
+              <PropertyRef Name="vehicle_id" />
+            </Principal>
+            <Dependent Role="maintenance_schedule">
+              <PropertyRef Name="vehicle_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_order_services_orders">
+          <End Role="orders" Type="Self.orders" Multiplicity="1" />
+          <End Role="order_services" Type="Self.order_services" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="orders">
+              <PropertyRef Name="order_id" />
+            </Principal>
+            <Dependent Role="order_services">
+              <PropertyRef Name="order_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_order_services_services">
+          <End Role="services" Type="Self.services" Multiplicity="1" />
+          <End Role="order_services" Type="Self.order_services" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="services">
+              <PropertyRef Name="service_id" />
+            </Principal>
+            <Dependent Role="order_services">
+              <PropertyRef Name="service_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_orders_client">
+          <End Role="users" Type="Self.users" Multiplicity="1" />
+          <End Role="orders" Type="Self.orders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="user_id" />
+            </Principal>
+            <Dependent Role="orders">
+              <PropertyRef Name="client_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_orders_logist">
+          <End Role="users" Type="Self.users" Multiplicity="0..1" />
+          <End Role="orders" Type="Self.orders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="user_id" />
+            </Principal>
+            <Dependent Role="orders">
+              <PropertyRef Name="logist_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_payments_invoices">
+          <End Role="invoices" Type="Self.invoices" Multiplicity="1" />
+          <End Role="payments" Type="Self.payments" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="invoices">
+              <PropertyRef Name="invoice_id" />
+            </Principal>
+            <Dependent Role="payments">
+              <PropertyRef Name="invoice_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_routes_orders">
+          <End Role="orders" Type="Self.orders" Multiplicity="1" />
+          <End Role="routes" Type="Self.routes" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="orders">
+              <PropertyRef Name="order_id" />
+            </Principal>
+            <Dependent Role="routes">
+              <PropertyRef Name="order_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_routes_vehicles">
+          <End Role="vehicles" Type="Self.vehicles" Multiplicity="1" />
+          <End Role="routes" Type="Self.routes" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="vehicles">
+              <PropertyRef Name="vehicle_id" />
+            </Principal>
+            <Dependent Role="routes">
+              <PropertyRef Name="vehicle_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_status_history_users">
+          <End Role="users" Type="Self.users" Multiplicity="0..1" />
+          <End Role="status_history" Type="Self.status_history" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="user_id" />
+            </Principal>
+            <Dependent Role="status_history">
+              <PropertyRef Name="changed_by_user_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_status_history_vehicles">
+          <End Role="vehicles" Type="Self.vehicles" Multiplicity="1" />
+          <End Role="status_history" Type="Self.status_history" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="vehicles">
+              <PropertyRef Name="vehicle_id" />
+            </Principal>
+            <Dependent Role="status_history">
+              <PropertyRef Name="vehicle_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="Хранилище TransportCompanyDBModelContainer">
+          <EntitySet Name="cargos" EntityType="Self.cargos" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="invoices" EntityType="Self.invoices" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="locations" EntityType="Self.locations" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="maintenance_schedule" EntityType="Self.maintenance_schedule" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="order_services" EntityType="Self.order_services" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="orders" EntityType="Self.orders" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="payments" EntityType="Self.payments" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="routes" EntityType="Self.routes" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="services" EntityType="Self.services" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="status_history" EntityType="Self.status_history" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="users" EntityType="Self.users" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="vehicles" EntityType="Self.vehicles" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_cargos_orders" Association="Self.FK_cargos_orders">
+            <End Role="orders" EntitySet="orders" />
+            <End Role="cargos" EntitySet="cargos" />
+          </AssociationSet>
+          <AssociationSet Name="FK_invoices_orders" Association="Self.FK_invoices_orders">
+            <End Role="orders" EntitySet="orders" />
+            <End Role="invoices" EntitySet="invoices" />
+          </AssociationSet>
+          <AssociationSet Name="FK_locations_routes" Association="Self.FK_locations_routes">
+            <End Role="routes" EntitySet="routes" />
+            <End Role="locations" EntitySet="locations" />
+          </AssociationSet>
+          <AssociationSet Name="FK_maintenance_mechanics" Association="Self.FK_maintenance_mechanics">
+            <End Role="users" EntitySet="users" />
+            <End Role="maintenance_schedule" EntitySet="maintenance_schedule" />
+          </AssociationSet>
+          <AssociationSet Name="FK_maintenance_vehicles" Association="Self.FK_maintenance_vehicles">
+            <End Role="vehicles" EntitySet="vehicles" />
+            <End Role="maintenance_schedule" EntitySet="maintenance_schedule" />
+          </AssociationSet>
+          <AssociationSet Name="FK_order_services_orders" Association="Self.FK_order_services_orders">
+            <End Role="orders" EntitySet="orders" />
+            <End Role="order_services" EntitySet="order_services" />
+          </AssociationSet>
+          <AssociationSet Name="FK_order_services_services" Association="Self.FK_order_services_services">
+            <End Role="services" EntitySet="services" />
+            <End Role="order_services" EntitySet="order_services" />
+          </AssociationSet>
+          <AssociationSet Name="FK_orders_client" Association="Self.FK_orders_client">
+            <End Role="users" EntitySet="users" />
+            <End Role="orders" EntitySet="orders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_orders_logist" Association="Self.FK_orders_logist">
+            <End Role="users" EntitySet="users" />
+            <End Role="orders" EntitySet="orders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_payments_invoices" Association="Self.FK_payments_invoices">
+            <End Role="invoices" EntitySet="invoices" />
+            <End Role="payments" EntitySet="payments" />
+          </AssociationSet>
+          <AssociationSet Name="FK_routes_orders" Association="Self.FK_routes_orders">
+            <End Role="orders" EntitySet="orders" />
+            <End Role="routes" EntitySet="routes" />
+          </AssociationSet>
+          <AssociationSet Name="FK_routes_vehicles" Association="Self.FK_routes_vehicles">
+            <End Role="vehicles" EntitySet="vehicles" />
+            <End Role="routes" EntitySet="routes" />
+          </AssociationSet>
+          <AssociationSet Name="FK_status_history_users" Association="Self.FK_status_history_users">
+            <End Role="users" EntitySet="users" />
+            <End Role="status_history" EntitySet="status_history" />
+          </AssociationSet>
+          <AssociationSet Name="FK_status_history_vehicles" Association="Self.FK_status_history_vehicles">
+            <End Role="vehicles" EntitySet="vehicles" />
+            <End Role="status_history" EntitySet="status_history" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="TransportCompanyDBModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="cargos">
+          <Key>
+            <PropertyRef Name="cargo_id" />
+          </Key>
+          <Property Name="cargo_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="order_id" Type="Int32" Nullable="false" />
+          <Property Name="description" Type="String" MaxLength="500" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="weight_kg" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="volume_m3" Type="Decimal" Precision="8" Scale="2" Nullable="false" />
+          <Property Name="cargo_type" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="insurance_required" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="orders" Relationship="Self.FK_cargos_orders" FromRole="cargos" ToRole="orders" />
+        </EntityType>
+        <EntityType Name="invoices">
+          <Key>
+            <PropertyRef Name="invoice_id" />
+          </Key>
+          <Property Name="invoice_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="order_id" Type="Int32" Nullable="false" />
+          <Property Name="amount" Type="Decimal" Precision="12" Scale="2" Nullable="false" />
+          <Property Name="status" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="issued_at" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="paid_at" Type="DateTime" Precision="3" />
+          <Property Name="payment_method" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="orders" Relationship="Self.FK_invoices_orders" FromRole="invoices" ToRole="orders" />
+          <NavigationProperty Name="payments" Relationship="Self.FK_payments_invoices" FromRole="invoices" ToRole="payments" />
+        </EntityType>
+        <EntityType Name="locations">
+          <Key>
+            <PropertyRef Name="location_id" />
+          </Key>
+          <Property Name="location_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="route_id" Type="Int32" Nullable="false" />
+          <Property Name="type" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="address" Type="String" MaxLength="500" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="coordinates" Type="Geometry" />
+          <Property Name="planned_time" Type="DateTime" Precision="3" />
+          <Property Name="sequence_number" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="routes" Relationship="Self.FK_locations_routes" FromRole="locations" ToRole="routes" />
+        </EntityType>
+        <EntityType Name="maintenance_schedule">
+          <Key>
+            <PropertyRef Name="schedule_id" />
+          </Key>
+          <Property Name="schedule_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="vehicle_id" Type="Int32" Nullable="false" />
+          <Property Name="assigned_mechanic_id" Type="Int32" />
+          <Property Name="type" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="planned_start" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="planned_end" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="actual_start" Type="DateTime" Precision="3" />
+          <Property Name="actual_end" Type="DateTime" Precision="3" />
+          <Property Name="description" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="status" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="result_report" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="users" Relationship="Self.FK_maintenance_mechanics" FromRole="maintenance_schedule" ToRole="users" />
+          <NavigationProperty Name="vehicles" Relationship="Self.FK_maintenance_vehicles" FromRole="maintenance_schedule" ToRole="vehicles" />
+        </EntityType>
+        <EntityType Name="order_services">
+          <Key>
+            <PropertyRef Name="order_id" />
+            <PropertyRef Name="service_id" />
+          </Key>
+          <Property Name="order_id" Type="Int32" Nullable="false" />
+          <Property Name="service_id" Type="Int32" Nullable="false" />
+          <Property Name="quantity" Type="Int32" Nullable="false" />
+          <Property Name="actual_price" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+          <NavigationProperty Name="orders" Relationship="Self.FK_order_services_orders" FromRole="order_services" ToRole="orders" />
+          <NavigationProperty Name="services" Relationship="Self.FK_order_services_services" FromRole="order_services" ToRole="services" />
+        </EntityType>
+        <EntityType Name="orders">
+          <Key>
+            <PropertyRef Name="order_id" />
+          </Key>
+          <Property Name="order_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="client_id" Type="Int32" Nullable="false" />
+          <Property Name="logist_id" Type="Int32" />
+          <Property Name="status" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="created_at" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="total_price" Type="Decimal" Precision="12" Scale="2" Nullable="false" />
+          <Property Name="urgency_surcharge" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="distance_km" Type="Decimal" Precision="7" Scale="2" />
+          <NavigationProperty Name="cargos" Relationship="Self.FK_cargos_orders" FromRole="orders" ToRole="cargos" />
+          <NavigationProperty Name="invoices" Relationship="Self.FK_invoices_orders" FromRole="orders" ToRole="invoices" />
+          <NavigationProperty Name="order_services" Relationship="Self.FK_order_services_orders" FromRole="orders" ToRole="order_services" />
+          <NavigationProperty Name="users" Relationship="Self.FK_orders_client" FromRole="orders" ToRole="users" />
+          <NavigationProperty Name="users1" Relationship="Self.FK_orders_logist" FromRole="orders" ToRole="users" />
+          <NavigationProperty Name="routes" Relationship="Self.FK_routes_orders" FromRole="orders" ToRole="routes" />
+        </EntityType>
+        <EntityType Name="payments">
+          <Key>
+            <PropertyRef Name="payment_id" />
+          </Key>
+          <Property Name="payment_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="invoice_id" Type="Int32" Nullable="false" />
+          <Property Name="amount" Type="Decimal" Precision="12" Scale="2" Nullable="false" />
+          <Property Name="payment_date" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="confirmation_doc" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="invoices" Relationship="Self.FK_payments_invoices" FromRole="payments" ToRole="invoices" />
+        </EntityType>
+        <EntityType Name="routes">
+          <Key>
+            <PropertyRef Name="route_id" />
+          </Key>
+          <Property Name="route_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="order_id" Type="Int32" Nullable="false" />
+          <Property Name="vehicle_id" Type="Int32" Nullable="false" />
+          <Property Name="driver_info" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="planned_departure" Type="DateTime" Precision="3" />
+          <Property Name="planned_arrival" Type="DateTime" Precision="3" />
+          <Property Name="actual_departure" Type="DateTime" Precision="3" />
+          <Property Name="actual_arrival" Type="DateTime" Precision="3" />
+          <Property Name="route_polyline" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="locations" Relationship="Self.FK_locations_routes" FromRole="routes" ToRole="locations" />
+          <NavigationProperty Name="orders" Relationship="Self.FK_routes_orders" FromRole="routes" ToRole="orders" />
+          <NavigationProperty Name="vehicles" Relationship="Self.FK_routes_vehicles" FromRole="routes" ToRole="vehicles" />
+        </EntityType>
+        <EntityType Name="services">
+          <Key>
+            <PropertyRef Name="service_id" />
+          </Key>
+          <Property Name="service_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="description" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="base_price" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+          <NavigationProperty Name="order_services" Relationship="Self.FK_order_services_services" FromRole="services" ToRole="order_services" />
+        </EntityType>
+        <EntityType Name="status_history">
+          <Key>
+            <PropertyRef Name="history_id" />
+          </Key>
+          <Property Name="history_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="vehicle_id" Type="Int32" Nullable="false" />
+          <Property Name="status" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="changed_by_user_id" Type="Int32" />
+          <Property Name="changed_at" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="reason" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="users" Relationship="Self.FK_status_history_users" FromRole="status_history" ToRole="users" />
+          <NavigationProperty Name="vehicles" Relationship="Self.FK_status_history_vehicles" FromRole="status_history" ToRole="vehicles" />
+        </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="principal_id" Type="Int32" Nullable="false" />
+          <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="version" Type="Int32" />
+          <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
+        </EntityType>
+        <EntityType Name="users">
+          <Key>
+            <PropertyRef Name="user_id" />
+          </Key>
+          <Property Name="user_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="role" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="email" Type="String" MaxLength="255" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="password_hash" Type="String" MaxLength="64" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="full_name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="phone" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="created_at" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="company_name" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="is_first_login" Type="Boolean" />
+          <Property Name="failed_attempts" Type="Int32" />
+          <Property Name="is_blocked" Type="Boolean" />
+          <Property Name="blocked_until" Type="DateTime" Precision="3" />
+          <Property Name="last_password_change" Type="DateTime" Precision="3" />
+          <Property Name="last_login_date" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="maintenance_schedule" Relationship="Self.FK_maintenance_mechanics" FromRole="users" ToRole="maintenance_schedule" />
+          <NavigationProperty Name="orders" Relationship="Self.FK_orders_client" FromRole="users" ToRole="orders" />
+          <NavigationProperty Name="orders1" Relationship="Self.FK_orders_logist" FromRole="users" ToRole="orders" />
+          <NavigationProperty Name="status_history" Relationship="Self.FK_status_history_users" FromRole="users" ToRole="status_history" />
+        </EntityType>
+        <EntityType Name="vehicles">
+          <Key>
+            <PropertyRef Name="vehicle_id" />
+          </Key>
+          <Property Name="vehicle_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="reg_number" Type="String" MaxLength="15" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="model" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="type" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="capacity_kg" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="volume_m3" Type="Decimal" Precision="8" Scale="2" Nullable="false" />
+          <Property Name="status" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="current_location" Type="Geometry" />
+          <Property Name="manufacture_year" Type="Int32" />
+          <NavigationProperty Name="maintenance_schedule" Relationship="Self.FK_maintenance_vehicles" FromRole="vehicles" ToRole="maintenance_schedule" />
+          <NavigationProperty Name="routes" Relationship="Self.FK_routes_vehicles" FromRole="vehicles" ToRole="routes" />
+          <NavigationProperty Name="status_history" Relationship="Self.FK_status_history_vehicles" FromRole="vehicles" ToRole="status_history" />
+        </EntityType>
+        <Association Name="FK_cargos_orders">
+          <End Role="orders" Type="Self.orders" Multiplicity="1" />
+          <End Role="cargos" Type="Self.cargos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="orders">
+              <PropertyRef Name="order_id" />
+            </Principal>
+            <Dependent Role="cargos">
+              <PropertyRef Name="order_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_invoices_orders">
+          <End Role="orders" Type="Self.orders" Multiplicity="1" />
+          <End Role="invoices" Type="Self.invoices" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="orders">
+              <PropertyRef Name="order_id" />
+            </Principal>
+            <Dependent Role="invoices">
+              <PropertyRef Name="order_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_payments_invoices">
+          <End Role="invoices" Type="Self.invoices" Multiplicity="1" />
+          <End Role="payments" Type="Self.payments" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="invoices">
+              <PropertyRef Name="invoice_id" />
+            </Principal>
+            <Dependent Role="payments">
+              <PropertyRef Name="invoice_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_locations_routes">
+          <End Role="routes" Type="Self.routes" Multiplicity="1" />
+          <End Role="locations" Type="Self.locations" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="routes">
+              <PropertyRef Name="route_id" />
+            </Principal>
+            <Dependent Role="locations">
+              <PropertyRef Name="route_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_maintenance_mechanics">
+          <End Role="users" Type="Self.users" Multiplicity="0..1" />
+          <End Role="maintenance_schedule" Type="Self.maintenance_schedule" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="user_id" />
+            </Principal>
+            <Dependent Role="maintenance_schedule">
+              <PropertyRef Name="assigned_mechanic_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_maintenance_vehicles">
+          <End Role="vehicles" Type="Self.vehicles" Multiplicity="1" />
+          <End Role="maintenance_schedule" Type="Self.maintenance_schedule" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="vehicles">
+              <PropertyRef Name="vehicle_id" />
+            </Principal>
+            <Dependent Role="maintenance_schedule">
+              <PropertyRef Name="vehicle_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_order_services_orders">
+          <End Role="orders" Type="Self.orders" Multiplicity="1" />
+          <End Role="order_services" Type="Self.order_services" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="orders">
+              <PropertyRef Name="order_id" />
+            </Principal>
+            <Dependent Role="order_services">
+              <PropertyRef Name="order_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_order_services_services">
+          <End Role="services" Type="Self.services" Multiplicity="1" />
+          <End Role="order_services" Type="Self.order_services" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="services">
+              <PropertyRef Name="service_id" />
+            </Principal>
+            <Dependent Role="order_services">
+              <PropertyRef Name="service_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_orders_client">
+          <End Role="users" Type="Self.users" Multiplicity="1" />
+          <End Role="orders" Type="Self.orders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="user_id" />
+            </Principal>
+            <Dependent Role="orders">
+              <PropertyRef Name="client_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_orders_logist">
+          <End Role="users" Type="Self.users" Multiplicity="0..1" />
+          <End Role="orders" Type="Self.orders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="user_id" />
+            </Principal>
+            <Dependent Role="orders">
+              <PropertyRef Name="logist_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_routes_orders">
+          <End Role="orders" Type="Self.orders" Multiplicity="1" />
+          <End Role="routes" Type="Self.routes" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="orders">
+              <PropertyRef Name="order_id" />
+            </Principal>
+            <Dependent Role="routes">
+              <PropertyRef Name="order_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_routes_vehicles">
+          <End Role="vehicles" Type="Self.vehicles" Multiplicity="1" />
+          <End Role="routes" Type="Self.routes" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="vehicles">
+              <PropertyRef Name="vehicle_id" />
+            </Principal>
+            <Dependent Role="routes">
+              <PropertyRef Name="vehicle_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_status_history_users">
+          <End Role="users" Type="Self.users" Multiplicity="0..1" />
+          <End Role="status_history" Type="Self.status_history" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="user_id" />
+            </Principal>
+            <Dependent Role="status_history">
+              <PropertyRef Name="changed_by_user_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_status_history_vehicles">
+          <End Role="vehicles" Type="Self.vehicles" Multiplicity="1" />
+          <End Role="status_history" Type="Self.status_history" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="vehicles">
+              <PropertyRef Name="vehicle_id" />
+            </Principal>
+            <Dependent Role="status_history">
+              <PropertyRef Name="vehicle_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="TransportCompanyDBEntities2" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="cargos" EntityType="Self.cargos" />
+          <EntitySet Name="invoices" EntityType="Self.invoices" />
+          <EntitySet Name="locations" EntityType="Self.locations" />
+          <EntitySet Name="maintenance_schedule" EntityType="Self.maintenance_schedule" />
+          <EntitySet Name="order_services" EntityType="Self.order_services" />
+          <EntitySet Name="orders" EntityType="Self.orders" />
+          <EntitySet Name="payments" EntityType="Self.payments" />
+          <EntitySet Name="routes" EntityType="Self.routes" />
+          <EntitySet Name="services" EntityType="Self.services" />
+          <EntitySet Name="status_history" EntityType="Self.status_history" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" />
+          <EntitySet Name="users" EntityType="Self.users" />
+          <EntitySet Name="vehicles" EntityType="Self.vehicles" />
+          <AssociationSet Name="FK_cargos_orders" Association="Self.FK_cargos_orders">
+            <End Role="orders" EntitySet="orders" />
+            <End Role="cargos" EntitySet="cargos" />
+          </AssociationSet>
+          <AssociationSet Name="FK_invoices_orders" Association="Self.FK_invoices_orders">
+            <End Role="orders" EntitySet="orders" />
+            <End Role="invoices" EntitySet="invoices" />
+          </AssociationSet>
+          <AssociationSet Name="FK_payments_invoices" Association="Self.FK_payments_invoices">
+            <End Role="invoices" EntitySet="invoices" />
+            <End Role="payments" EntitySet="payments" />
+          </AssociationSet>
+          <AssociationSet Name="FK_locations_routes" Association="Self.FK_locations_routes">
+            <End Role="routes" EntitySet="routes" />
+            <End Role="locations" EntitySet="locations" />
+          </AssociationSet>
+          <AssociationSet Name="FK_maintenance_mechanics" Association="Self.FK_maintenance_mechanics">
+            <End Role="users" EntitySet="users" />
+            <End Role="maintenance_schedule" EntitySet="maintenance_schedule" />
+          </AssociationSet>
+          <AssociationSet Name="FK_maintenance_vehicles" Association="Self.FK_maintenance_vehicles">
+            <End Role="vehicles" EntitySet="vehicles" />
+            <End Role="maintenance_schedule" EntitySet="maintenance_schedule" />
+          </AssociationSet>
+          <AssociationSet Name="FK_order_services_orders" Association="Self.FK_order_services_orders">
+            <End Role="orders" EntitySet="orders" />
+            <End Role="order_services" EntitySet="order_services" />
+          </AssociationSet>
+          <AssociationSet Name="FK_order_services_services" Association="Self.FK_order_services_services">
+            <End Role="services" EntitySet="services" />
+            <End Role="order_services" EntitySet="order_services" />
+          </AssociationSet>
+          <AssociationSet Name="FK_orders_client" Association="Self.FK_orders_client">
+            <End Role="users" EntitySet="users" />
+            <End Role="orders" EntitySet="orders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_orders_logist" Association="Self.FK_orders_logist">
+            <End Role="users" EntitySet="users" />
+            <End Role="orders" EntitySet="orders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_routes_orders" Association="Self.FK_routes_orders">
+            <End Role="orders" EntitySet="orders" />
+            <End Role="routes" EntitySet="routes" />
+          </AssociationSet>
+          <AssociationSet Name="FK_routes_vehicles" Association="Self.FK_routes_vehicles">
+            <End Role="vehicles" EntitySet="vehicles" />
+            <End Role="routes" EntitySet="routes" />
+          </AssociationSet>
+          <AssociationSet Name="FK_status_history_users" Association="Self.FK_status_history_users">
+            <End Role="users" EntitySet="users" />
+            <End Role="status_history" EntitySet="status_history" />
+          </AssociationSet>
+          <AssociationSet Name="FK_status_history_vehicles" Association="Self.FK_status_history_vehicles">
+            <End Role="vehicles" EntitySet="vehicles" />
+            <End Role="status_history" EntitySet="status_history" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="Хранилище TransportCompanyDBModelContainer" CdmEntityContainer="TransportCompanyDBEntities2">
+          <EntitySetMapping Name="cargos">
+            <EntityTypeMapping TypeName="TransportCompanyDBModel.cargos">
+              <MappingFragment StoreEntitySet="cargos">
+                <ScalarProperty Name="cargo_id" ColumnName="cargo_id" />
+                <ScalarProperty Name="order_id" ColumnName="order_id" />
+                <ScalarProperty Name="description" ColumnName="description" />
+                <ScalarProperty Name="weight_kg" ColumnName="weight_kg" />
+                <ScalarProperty Name="volume_m3" ColumnName="volume_m3" />
+                <ScalarProperty Name="cargo_type" ColumnName="cargo_type" />
+                <ScalarProperty Name="insurance_required" ColumnName="insurance_required" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="invoices">
+            <EntityTypeMapping TypeName="TransportCompanyDBModel.invoices">
+              <MappingFragment StoreEntitySet="invoices">
+                <ScalarProperty Name="invoice_id" ColumnName="invoice_id" />
+                <ScalarProperty Name="order_id" ColumnName="order_id" />
+                <ScalarProperty Name="amount" ColumnName="amount" />
+                <ScalarProperty Name="status" ColumnName="status" />
+                <ScalarProperty Name="issued_at" ColumnName="issued_at" />
+                <ScalarProperty Name="paid_at" ColumnName="paid_at" />
+                <ScalarProperty Name="payment_method" ColumnName="payment_method" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="locations">
+            <EntityTypeMapping TypeName="TransportCompanyDBModel.locations">
+              <MappingFragment StoreEntitySet="locations">
+                <ScalarProperty Name="location_id" ColumnName="location_id" />
+                <ScalarProperty Name="route_id" ColumnName="route_id" />
+                <ScalarProperty Name="type" ColumnName="type" />
+                <ScalarProperty Name="address" ColumnName="address" />
+                <ScalarProperty Name="coordinates" ColumnName="coordinates" />
+                <ScalarProperty Name="planned_time" ColumnName="planned_time" />
+                <ScalarProperty Name="sequence_number" ColumnName="sequence_number" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="maintenance_schedule">
+            <EntityTypeMapping TypeName="TransportCompanyDBModel.maintenance_schedule">
+              <MappingFragment StoreEntitySet="maintenance_schedule">
+                <ScalarProperty Name="schedule_id" ColumnName="schedule_id" />
+                <ScalarProperty Name="vehicle_id" ColumnName="vehicle_id" />
+                <ScalarProperty Name="assigned_mechanic_id" ColumnName="assigned_mechanic_id" />
+                <ScalarProperty Name="type" ColumnName="type" />
+                <ScalarProperty Name="planned_start" ColumnName="planned_start" />
+                <ScalarProperty Name="planned_end" ColumnName="planned_end" />
+                <ScalarProperty Name="actual_start" ColumnName="actual_start" />
+                <ScalarProperty Name="actual_end" ColumnName="actual_end" />
+                <ScalarProperty Name="description" ColumnName="description" />
+                <ScalarProperty Name="status" ColumnName="status" />
+                <ScalarProperty Name="result_report" ColumnName="result_report" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="order_services">
+            <EntityTypeMapping TypeName="TransportCompanyDBModel.order_services">
+              <MappingFragment StoreEntitySet="order_services">
+                <ScalarProperty Name="order_id" ColumnName="order_id" />
+                <ScalarProperty Name="service_id" ColumnName="service_id" />
+                <ScalarProperty Name="quantity" ColumnName="quantity" />
+                <ScalarProperty Name="actual_price" ColumnName="actual_price" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="orders">
+            <EntityTypeMapping TypeName="TransportCompanyDBModel.orders">
+              <MappingFragment StoreEntitySet="orders">
+                <ScalarProperty Name="order_id" ColumnName="order_id" />
+                <ScalarProperty Name="client_id" ColumnName="client_id" />
+                <ScalarProperty Name="logist_id" ColumnName="logist_id" />
+                <ScalarProperty Name="status" ColumnName="status" />
+                <ScalarProperty Name="created_at" ColumnName="created_at" />
+                <ScalarProperty Name="total_price" ColumnName="total_price" />
+                <ScalarProperty Name="urgency_surcharge" ColumnName="urgency_surcharge" />
+                <ScalarProperty Name="distance_km" ColumnName="distance_km" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="payments">
+            <EntityTypeMapping TypeName="TransportCompanyDBModel.payments">
+              <MappingFragment StoreEntitySet="payments">
+                <ScalarProperty Name="payment_id" ColumnName="payment_id" />
+                <ScalarProperty Name="invoice_id" ColumnName="invoice_id" />
+                <ScalarProperty Name="amount" ColumnName="amount" />
+                <ScalarProperty Name="payment_date" ColumnName="payment_date" />
+                <ScalarProperty Name="confirmation_doc" ColumnName="confirmation_doc" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="routes">
+            <EntityTypeMapping TypeName="TransportCompanyDBModel.routes">
+              <MappingFragment StoreEntitySet="routes">
+                <ScalarProperty Name="route_id" ColumnName="route_id" />
+                <ScalarProperty Name="order_id" ColumnName="order_id" />
+                <ScalarProperty Name="vehicle_id" ColumnName="vehicle_id" />
+                <ScalarProperty Name="driver_info" ColumnName="driver_info" />
+                <ScalarProperty Name="planned_departure" ColumnName="planned_departure" />
+                <ScalarProperty Name="planned_arrival" ColumnName="planned_arrival" />
+                <ScalarProperty Name="actual_departure" ColumnName="actual_departure" />
+                <ScalarProperty Name="actual_arrival" ColumnName="actual_arrival" />
+                <ScalarProperty Name="route_polyline" ColumnName="route_polyline" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="services">
+            <EntityTypeMapping TypeName="TransportCompanyDBModel.services">
+              <MappingFragment StoreEntitySet="services">
+                <ScalarProperty Name="service_id" ColumnName="service_id" />
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="description" ColumnName="description" />
+                <ScalarProperty Name="base_price" ColumnName="base_price" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="status_history">
+            <EntityTypeMapping TypeName="TransportCompanyDBModel.status_history">
+              <MappingFragment StoreEntitySet="status_history">
+                <ScalarProperty Name="history_id" ColumnName="history_id" />
+                <ScalarProperty Name="vehicle_id" ColumnName="vehicle_id" />
+                <ScalarProperty Name="status" ColumnName="status" />
+                <ScalarProperty Name="changed_by_user_id" ColumnName="changed_by_user_id" />
+                <ScalarProperty Name="changed_at" ColumnName="changed_at" />
+                <ScalarProperty Name="reason" ColumnName="reason" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="sysdiagrams">
+            <EntityTypeMapping TypeName="TransportCompanyDBModel.sysdiagrams">
+              <MappingFragment StoreEntitySet="sysdiagrams">
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="principal_id" ColumnName="principal_id" />
+                <ScalarProperty Name="diagram_id" ColumnName="diagram_id" />
+                <ScalarProperty Name="version" ColumnName="version" />
+                <ScalarProperty Name="definition" ColumnName="definition" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="users">
+            <EntityTypeMapping TypeName="TransportCompanyDBModel.users">
+              <MappingFragment StoreEntitySet="users">
+                <ScalarProperty Name="user_id" ColumnName="user_id" />
+                <ScalarProperty Name="role" ColumnName="role" />
+                <ScalarProperty Name="email" ColumnName="email" />
+                <ScalarProperty Name="password_hash" ColumnName="password_hash" />
+                <ScalarProperty Name="full_name" ColumnName="full_name" />
+                <ScalarProperty Name="phone" ColumnName="phone" />
+                <ScalarProperty Name="created_at" ColumnName="created_at" />
+                <ScalarProperty Name="company_name" ColumnName="company_name" />
+                <ScalarProperty Name="is_first_login" ColumnName="is_first_login" />
+                <ScalarProperty Name="failed_attempts" ColumnName="failed_attempts" />
+                <ScalarProperty Name="is_blocked" ColumnName="is_blocked" />
+                <ScalarProperty Name="blocked_until" ColumnName="blocked_until" />
+                <ScalarProperty Name="last_password_change" ColumnName="last_password_change" />
+                <ScalarProperty Name="last_login_date" ColumnName="last_login_date" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="vehicles">
+            <EntityTypeMapping TypeName="TransportCompanyDBModel.vehicles">
+              <MappingFragment StoreEntitySet="vehicles">
+                <ScalarProperty Name="vehicle_id" ColumnName="vehicle_id" />
+                <ScalarProperty Name="reg_number" ColumnName="reg_number" />
+                <ScalarProperty Name="model" ColumnName="model" />
+                <ScalarProperty Name="type" ColumnName="type" />
+                <ScalarProperty Name="capacity_kg" ColumnName="capacity_kg" />
+                <ScalarProperty Name="volume_m3" ColumnName="volume_m3" />
+                <ScalarProperty Name="status" ColumnName="status" />
+                <ScalarProperty Name="current_location" ColumnName="current_location" />
+                <ScalarProperty Name="manufacture_year" ColumnName="manufacture_year" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="true" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Нет" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>
